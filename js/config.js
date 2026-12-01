@@ -25,7 +25,7 @@ const DATA_50_PEGAWAI = NAMA_PEGAWAI.map((nama, i) => {
         divisi: DIVISI_LIST[i % DIVISI_LIST.length],
         email: nama.toLowerCase().replace(/[^a-z]/g, '').slice(0, 12) + '@sainsgroup.co.id',
         no_hp: '081234560' + nomor,
-        sisa_cuti: (i % 4 === 0) ? 10 : 12
+        sisa_cuti: 12
     };
 });
 
