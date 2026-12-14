@@ -3,473 +3,457 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard - Sistem Kepegawaian Sains Group Kupang</title>
-    <style>
-        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
-        body { background-color: #f4f6f9; margin: 0; color: #333; }
-        .navbar { background-color: #355c96; color: white; padding: 15px 25px; display: flex; justify-content: space-between; align-items: center; }
-        .navbar h1 { margin: 0; font-size: 18px; letter-spacing: 0.5px; }
-        .container { max-width: 1200px; margin: 20px auto; padding: 0 20px; }
-        .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 20px; }
-        .stat-card { background: white; padding: 18px 20px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); border-left: 4px solid #355c96; display: flex; justify-content: space-between; align-items: center; }
-        .stat-card.cuti { border-left-color: #ffc107; }
-        .stat-card.cetak { border-left-color: #dc3545; }
-        .stat-card h3 { margin: 0 0 5px 0; font-size: 13px; color: #666; font-weight: normal; }
-        .stat-card .num { font-size: 26px; font-weight: bold; color: #222; }
-        .tabs { display: flex; gap: 10px; margin-bottom: 15px; }
-        .tab-btn { padding: 10px 18px; border: none; border-radius: 6px; background: #e2e6ea; color: #333; font-weight: 600; cursor: pointer; }
-        .tab-btn.active { background: #355c96; color: white; }
-        .panel { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
-        .panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; flex-wrap: wrap; gap: 10px; }
-        .panel-header h2 { margin: 0; font-size: 16px; }
-        .btn { padding: 8px 14px; border: none; border-radius: 5px; font-size: 13px; font-weight: 600; cursor: pointer; color: white; }
-        .btn-primary { background: #355c96; }
-        .btn-success { background: #355c96 }
-        .btn-warning { background: #ffc107; color: #000; }
-        .btn-danger { background: #dc3545; }
-        input, select, textarea { padding: 8px 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 13px; }
-        .form-box { background: #f8f9fa; border: 1px solid #dee2e6; padding: 15px; border-radius: 6px; margin-bottom: 15px; display: none; }
-        .form-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 10px; }
-        table { width: 100%; border-collapse: collapse; font-size: 13px; }
-        th { background: #355c96; color: white; text-align: left; padding: 10px; }
-        td { padding: 9px 10px; border-bottom: 1px solid #eee; }
-        tr:hover { background-color: #f8f9fa; }
-        .badge { padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; background: #e9ecef; }
-        .cuti-grid { display: grid; grid-template-columns: 340px 1fr; gap: 20px; }
-        .cuti-form label { display: block; font-size: 12px; font-weight: 600; margin: 8px 0 4px; }
-        .cuti-form input, .cuti-form select, .cuti-form textarea { width: 100%; }
+    <title>Dashboard - Aplikasi Penjualan Cloud</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://unpkg.com"></script>
 
+    <style>
         .print-only { display: none; }
+
         @media print {
-            body { background: white; color: black; font-family: 'Times New Roman', Times, serif; }
-            .navbar, .stats, .tabs, .panel-header, .form-box, .no-print { display: none !important; }
-            .container { max-width: 100%; margin: 0; padding: 0; }
-            .panel { box-shadow: none; padding: 0; }
-            .print-only { display: block; }
-            .sembunyi-cetak { display: none !important; }
-            .kop-surat { border-bottom: 3px double #000; padding-bottom: 10px; margin-bottom: 18px; text-align: center; }
-            .kop-surat h1 { margin: 0; font-size: 20px; text-transform: uppercase; letter-spacing: 1px; color: #000; }
-            .kop-surat h2 { margin: 3px 0; font-size: 14px; font-weight: normal; color: #000; }
-            .kop-surat p { margin: 2px 0; font-size: 11px; color: #222; }
+            header, .navbar, .no-print, .screen-only { display: none !important; }
+            .print-only { display: block !important; }
+            body { background: white; color: black; font-family: Arial, sans-serif; }
+            .container { box-shadow: none; margin: 0; max-width: 100%; padding: 0; }
+            
+            .kop-surat { text-align: center; border-bottom: 3px double black; padding-bottom: 10px; margin-bottom: 15px; }
+            .kop-surat h1 { font-size: 18px; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 1px; }
+            .kop-surat p { font-size: 11px; margin: 2px 0; color: #222; }
+            
             .judul-laporan { text-align: center; margin-bottom: 15px; }
-            .judul-laporan h3 { margin: 0; font-size: 14px; text-decoration: underline; text-transform: uppercase; }
-            .judul-laporan p { margin: 3px 0 0; font-size: 12px; }
-            table { font-size: 11px; border: 1px solid #000; }
-            th { background-color: #e9ecef !important; color: #000 !important; border: 1px solid #000; padding: 6px; -webkit-print-color-adjust: exact; }
-            td { border: 1px solid #000; padding: 5px 6px; color: #000; }
-            .badge { border: none; padding: 0; background: none; font-weight: normal; }
-            .ttd-container { margin-top: 35px; display: flex !important; justify-content: space-between; width: 100%; page-break-inside: avoid; font-size: 12px; }
-            .ttd-box { width: 220px; text-align: center; }
+            .judul-laporan h2 { border: none; font-size: 14px; text-decoration: underline; margin-bottom: 2px; padding: 0; }
+            .judul-laporan p { font-size: 11px; }
+
+            table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+            th, td { border: 1px solid black !important; padding: 7px 8px; font-size: 11px; color: black; }
+            th { background-color: #e9ecef !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; font-weight: bold; }
+            
+            .ttd-area { display: flex !important; justify-content: space-between; margin-top: 40px; font-size: 12px; page-break-inside: avoid; }
+            .ttd-box { text-align: center; width: 220px; }
             .ttd-space { height: 65px; }
         }
     </style>
+
 </head>
+
 <body>
-    <div class="navbar">
-        <h1>SAINS GROUP KONSULTAN KUPANG</h1>
-        <div>
-            <span style="font-size:13px; margin-right:12px;">User: <b id="lblUser">-</b> (<span id="lblRole">-</span>)</span>
-            <button class="btn btn-danger" onclick="logout()">Logout</button>
+    <header>
+        <h1>IndraStore - Penjualan Online Cloud</h1>
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <span id="info-user" style="font-size: 14px; color: #ecf0f1;">User: -</span>
+            <button class="btn-logout" onclick="logout()">Logout</button>
         </div>
-    </div>
-    <div class="container">
-        <div class="stats">
-            <div class="stat-card"><div><h3>Total Data Pegawai</h3><div class="num" id="statPegawai">0</div></div></div>
-            <div class="stat-card cuti"><div><h3>Total Pengajuan Cuti</h3><div class="num" id="statCuti">0</div></div></div>
-            <div class="stat-card cetak">
-                <div><h3>Laporan Arsip</h3><div style="font-size:15px; font-weight:bold;">Siap Cetak PDF</div></div>
-                <div style="display:flex; flex-direction:column; gap:5px;">
-                    <button class="btn btn-success" onclick="cetakLaporanResmi()">Cetak Laporan</button>
+    </header>
 
-                </div>
+
+        <nav class="navbar">
+        <button class="active" onclick="bukaTab('tab-dashboard', this)">Dashboard</button>
+        <button onclick="bukaTab('tab-produk', this)">Data Produk</button>
+        <button onclick="bukaTab('tab-pelanggan', this)">Data Pelanggan</button>
+        <button onclick="bukaTab('tab-transaksi', this)">Transaksi Penjualan</button>
+        <button onclick="bukaTab('tab-laporan', this)">Laporan Penjualan</button>
+    </nav>
+
+
+    <main class="container">
+        <section id="tab-dashboard" class="tab-content">
+            <h2>Ringkasan Toko</h2>
+            <div class="cards">
+                <div class="card"><h3>Total Produk</h3><p id="total-produk-dash">0</p></div>
+                <div class="card"><h3>Total Pelanggan</h3><p id="total-pelanggan-dash">0</p></div>
+                <div class="card"><h3>Total Transaksi</h3><p id="total-trx-dash">0</p></div>
+                <div class="card"><h3>Total Pendapatan</h3><p id="total-omzet-dash">Rp 0</p></div>
             </div>
-        </div>
-        <div class="tabs">
-            <button class="tab-btn active" id="btnTabPegawai" onclick="switchTab('pegawai')">1. Data Pegawai (50+ Data)</button>
-            <button class="tab-btn" id="btnTabCuti" onclick="switchTab('cuti')">2. Administrasi Dokumen Cuti</button>
-        </div>
-        <div class="panel" id="tabPegawai">
-            <div class="print-only kop-surat">
-                <h1>PT. SAINS GROUP KONSULTAN KUPANG</h1>
-                <h2>Biro Konsultan Perencanaan, Manajemen Bisnis, & Pengembangan Wilayah</h2>
-                <p>Jl. El Tari II No. 45, Kelapa Lima, Kota Kupang, Nusa Tenggara Timur (NTT) 85228</p>
-                <p>Telp: (0380) 824519 | Email: info@sainsgroup.co.id | Website: https://vercel.app</p>
+        </section>
+
+        <section id="tab-produk" class="tab-content" style="display:none;">
+            <h2>Kelola Data Produk</h2>
+            <form id="form-produk" onsubmit="simpanProduk(event)" style="display: grid; grid-template-columns: 1fr 1fr 1fr 1fr 130px; gap: 10px; margin-bottom: 12px;">
+                <input type="hidden" id="produk-id">
+                <input type="text" id="produk-nama" placeholder="Nama Produk" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px;" required>
+                <input type="text" id="produk-kategori" placeholder="Kategori (mis: Sembako)" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px;" required>
+                <input type="number" id="produk-harga" placeholder="Harga (Rp)" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px;" required>
+                <input type="number" id="produk-stok" placeholder="Stok" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px;" required>
+                <button type="submit" style="padding: 8px; background: #27ae60; color: white; border: none; border-radius: 4px; cursor: pointer;">Simpan Produk</button>
+            </form>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr 1fr 130px; gap: 10px; margin-bottom: 20px;">
+                <input type="text" id="cari-produk" placeholder="Ketik nama produk atau kategori..." onkeyup="cariProduk()" style="grid-column: 3 / 5; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                <button type="button" onclick="cariProduk()" style="grid-column: 5; padding: 8px; background: #2980b9; color: white; border: none; border-radius: 4px; cursor: pointer;">Cari Produk</button>
             </div>
-            <div class="print-only judul-laporan">
-                <h3>LAPORAN DATA INDUK KEPEGAWAIAN</h3>
-                <p>Nomor Dokumen: 045/HRD-SGK/XI/2026</p>
-            </div>
-            <div class="panel-header">
-                <h2>Daftar Pegawai Sains Group Konsultan Kupang</h2>
-                <div style="display:flex; gap:8px;">
-                    <input type="text" id="searchPegawai" placeholder="Cari NIP / Nama / Divisi..." onkeyup="filterPegawai()">
-                    <button class="btn btn-primary" id="btnTambahPegawai" onclick="bukaFormPegawai()">+ Tambah Pegawai</button>
-                </div>
-            </div>
-            <div class="form-box" id="formPegawaiBox">
-                <h4 style="margin:0 0 10px 0;" id="formTitle">Tambah Data Pegawai</h4>
-                <div class="form-grid">
-                    <input type="text" id="inNip" placeholder="NIP (Contoh: SGK-051)">
-                    <input type="text" id="inNama" placeholder="Nama Lengkap">
-                    <input type="text" id="inJabatan" placeholder="Jabatan">
-                    <select id="inDivisi">
-                        <option value="Manajemen">Manajemen</option>
-                        <option value="SDM & Umum">SDM & Umum</option>
-                        <option value="Perencanaan">Perencanaan</option>
-                        <option value="Bisnis & Proyek">Bisnis & Proyek</option>
-                        <option value="Keuangan">Keuangan</option>
-                    </select>
-                </div>
-                <div class="form-grid" style="grid-template-columns: 1fr 1fr 120px auto;">
-                    <input type="email" id="inEmail" placeholder="Email Kantor">
-                    <input type="text" id="inHp" placeholder="No. HP / WhatsApp">
-                    <input type="number" id="inCuti" value="12" placeholder="Sisa Cuti">
-                    <div style="display:flex; gap:5px;">
-                        <button class="btn btn-success" onclick="simpanPegawai()">Simpan</button>
-                        <button class="btn btn-danger" onclick="tutupFormPegawai()">Batal</button>
-                    </div>
-                </div>
-            </div>
+
             <table>
-                <thead>
-                    <tr>
-                        <th style="width:40px;">No</th>
-                        <th>NIP</th>
-                        <th>Nama Lengkap</th>
-                        <th>Jabatan</th>
-                        <th>Divisi</th>
-                        <th>Email & No. HP</th>
-                        <th>Sisa Cuti</th>
-                        <th class="no-print">Aksi</th>
-                    </tr>
-                </thead>
-                <tbody id="tbodyPegawai"></tbody>
+                <thead><tr><th>Nama Produk</th><th>Kategori</th><th>Harga</th><th>Stok</th><th>Aksi</th></tr></thead>
+                <tbody id="tabel-produk"></tbody>
             </table>
-            <div class="print-only ttd-container">
-                <div class="ttd-box">
-                    <p>Menyetujui,<br>Atasan / Direktur Operasional</p>
-                    <div class="ttd-space"></div>
-                    <p><b><u>Indra Yunar Maa</u></b><br>NIP. SGK-001</p>
-                </div>
-                <div class="ttd-box">
-                    <p>Kupang, <span id="tglCetak">27 November 2026</span><br>Manajer HRD & Umum</p>
-                    <div class="ttd-space"></div>
-                    <p><b><u>Maria Goreti Bria</u></b><br>NIP. SGK-002</p>
-                </div>
-            </div>
-        </div>
+        </section>
 
-        <div class="panel" id="tabCuti" style="display:none;">
-            <div class="cuti-grid">
-                <div class="cuti-form" style="background:#f8f9fa; padding:15px; border-radius:6px; border:1px solid #dee2e6;">
-                    <h3 style="margin:0 0 10px 0; font-size:15px; color:#0d6efd;">Formulir Pengajuan Cuti</h3>
-                    <label>Pilih Pegawai (NIP)</label>
-                    <select id="cutiNip"></select>
-                    <label>Jenis Cuti</label>
-                    <select id="cutiJenis">
-                        <option value="Cuti Tahunan">Cuti Tahunan</option>
-                        <option value="Cuti Sakit">Cuti Sakit</option>
-                        <option value="Cuti Alasan Penting">Cuti Alasan Penting</option>
-                     </select>
-                    <label>Tanggal Mulai</label>
-                    <input type="date" id="cutiMulai">
-                    <label>Tanggal Selesai</label>
-                    <input type="date" id="cutiSelesai">
-                    <label>Lama Hari</label>
-                    <input type="number" id="cutiLama" value="1" min="1">
-                    <label>Alasan Cuti</label>
-                    <textarea id="cutiAlasan" rows="2" placeholder="Tuliskan alasan cuti..."></textarea>
-                    <button class="btn btn-primary" style="width:100%; margin-top:12px;" onclick="ajukanCuti()">Ajukan Cuti</button>
+        <section id="tab-pelanggan" class="tab-content" style="display:none;">
+            <h2>Kelola Data Pelanggan</h2>
+            <form id="form-pelanggan" onsubmit="simpanPelanggan(event)" style="display: grid; grid-template-columns: 1fr 1fr 1fr 145px; gap: 10px; margin-bottom: 12px;">
+                <input type="text" id="pelanggan-nama" placeholder="Nama Pelanggan" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px;" required>
+                <input type="text" id="pelanggan-hp" placeholder="No. HP" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px;" required>
+                <input type="text" id="pelanggan-alamat" placeholder="Alamat" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px;" required>
+                <button type="submit" style="padding: 8px; background: #27ae60; color: white; border: none; border-radius: 4px; cursor: pointer;">Tambah Pelanggan</button>
+            </form>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr 145px; gap: 10px; margin-bottom: 20px;">
+                <input type="text" id="cari-pelanggan" placeholder="Ketik nama, no. HP, atau alamat..." onkeyup="cariPelanggan()" style="grid-column: 2 / 4; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                <button type="button" onclick="cariPelanggan()" style="grid-column: 4; padding: 8px; background: #2980b9; color: white; border: none; border-radius: 4px; cursor: pointer;">Cari Pelanggan</button>
+            </div>
+
+            <table>
+                <thead><tr><th>Nama Pelanggan</th><th>No. HP</th><th>Alamat</th><th>Aksi</th></tr></thead>
+                <tbody id="tabel-pelanggan"></tbody>
+            </table>
+        </section>
+
+        <!-- TAB 4: TRANSAKSI PENJUALAN (2 KOLOM SEIMBANG) -->
+        <section id="tab-transaksi" class="tab-content" style="display:none;">
+            <h2>Manajemen Transaksi & Pesanan Online</h2>
+            <div style="display: grid; grid-template-columns: 280px 1fr; gap: 20px; align-items: start;">
+
+                
+                <!-- Kolom Kiri: Form Input -->
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 6px; border: 1px solid #e0e0e0;">
+                    <h3 style="margin-bottom: 15px; font-size: 16px; color: #2c3e50;">Form Kasir</h3>
+                    <form id="form-transaksi" class="form-box" style="max-width: 100%;" onsubmit="simpanTransaksi(event)">
+                        <label>Tanggal Transaksi:</label>
+                        <input type="date" id="trx-tanggal" required>
+                        <label>Pilih Pelanggan:</label>
+                        <select id="trx-pelanggan" required></select>
+                        <label>Pilih Produk:</label>
+                        <select id="trx-produk" onchange="hitungTotal()" required></select>
+                        <label>Jumlah Beli:</label>
+                        <input type="number" id="trx-jumlah" min="1" value="1" oninput="hitungTotal()" required>
+                        <label>Total Harga (Rp):</label>
+                        <input type="number" id="trx-total" readonly required>
+                        <button type="submit" style="margin-top: 5px;">Proses Transaksi</button>
+                    </form>
                 </div>
+
+                <!-- Kolom Kanan: Ringkasan Transaksi Terakhir -->
                 <div>
-                    <h3 style="margin:0 0 10px 0; font-size:15px;">Riwayat & Persetujuan Cuti Pegawai</h3>
+                    <h3 style="margin-bottom: 15px; font-size: 16px; color: #2c3e50;">Riwayat Transaksi Terbaru</h3>
                     <table>
                         <thead>
                             <tr>
-                                <th>NIP</th>
-                                <th>Jenis & Periode</th>
-                                <th>Hari</th>
-                                <th>Alasan</th>
-                                <th>Atasan</th>
-                                <th>HRD</th>
-                                <th>Aksi</th>
+                                <th>Tanggal</th>
+                                <th>Pelanggan</th>
+                                <th>Produk</th>
+                                <th>Qty</th>
+                                <th>Total Harga</th>
+                                <th>Metode Pembayaran</th>
+                                <th>Status Pembayaran</th>
                             </tr>
                         </thead>
-                        <tbody id="tbodyCuti"></tbody>
+                        <tbody id="tabel-trx-terbaru"></tbody>
                     </table>
                 </div>
-            </div>
-        </div>
 
-        <!-- AREA CETAK SURAT IZIN CUTI RESMI -->
-        <div class="panel print-only" id="areaCetakSuratCuti" style="display:none;">
-            <div class="kop-surat">
-                <h1>PT. SAINS GROUP KONSULTAN KUPANG</h1>
-                <h2>Biro Konsultan Perencanaan, Manajemen Bisnis, & Pengembangan Wilayah</h2>
+            </div>
+        </section>
+
+
+                <section id="tab-laporan" class="tab-content" style="display:none;">
+            <!-- KOP SURAT (Hanya Muncul Saat Dicetak PDF) -->
+            <div class="print-only kop-surat">
+                <h1>INDRASTORE RETAIL & DIGITAL MART KUPANG</h1>
+                <p>Pusat Perbelanjaan Kebutuhan Pokok, Retail Modern, & Distribusi Produk</p>
                 <p>Jl. El Tari II No. 45, Kelapa Lima, Kota Kupang, Nusa Tenggara Timur (NTT) 85228</p>
-                <p>Telp: (0380) 824519 | Email: info@sainsgroup.co.id</p>
+                <p>Telp: (0380) 824519 | Email: info@indrastore.co.id | Website: https://vercel.app</p>
             </div>
-            <div class="judul-laporan">
-                <h3>SURAT IZIN CUTI PEGAWAI</h3>
-                <p id="suratNomor">Nomor: 012/CUTI-SGK/XI/2026</p>
+
+            <div class="print-only judul-laporan">
+                <h2>LAPORAN REKAPITULASI TRANSAKSI PENJUALAN</h2>
+                <p>Nomor Dokumen: 012/LAP-SLS/INDRASTORE/XII/2026</p>
             </div>
-            <div style="font-size:13px; line-height:1.8; margin:20px 0;">
-                <p>Yang bertanda tangan di bawah ini, Manajemen <b>PT. Sains Group Konsultan Kupang</b>, menerangkan bahwa permohonan cuti dari pegawai berikut:</p>
-                <table style="width:100%; border:none; margin:15px 0;">
-                    <tr><td style="border:none; width:180px;">NIP</td><td style="border:none;">: <b id="scNip">-</b></td></tr>
-                    <tr><td style="border:none;">Nama Lengkap</td><td style="border:none;">: <b id="scNama">-</b></td></tr>
-                    <tr><td style="border:none;">Jabatan / Divisi</td><td style="border:none;">: <span id="scJabatan">-</span></td></tr>
-                    <tr><td style="border:none;">Jenis Cuti</td><td style="border:none;">: <b id="scJenis">-</b></td></tr>
-                    <tr><td style="border:none;">Periode Tanggal</td><td style="border:none;">: <span id="scPeriode">-</span> (<b id="scHari">-</b> Hari Kerja)</td></tr>
-                    <tr><td style="border:none;">Alasan Cuti</td><td style="border:none;">: <span id="scAlasan">-</span></td></tr>
-                    <tr><td style="border:none;">Status Persetujuan</td><td style="border:none;">: <b>DISETUJUI (Atasan & HRD)</b></td></tr>
-                </table>
-                <p>Telah disetujui secara resmi untuk melaksanakan cuti sesuai jadwal di atas. Demikian surat izin cuti ini diterbitkan untuk dipergunakan sebagaimana mestinya.</p>
+
+            <h2 class="screen-only">Laporan Penjualan - IndraStore Cloud</h2>
+            <div class="summary-banner" style="display: flex; justify-content: space-between; align-items: center;">
+                <strong>Total Keseluruhan Pendapatan: <span id="total-omzet">Rp 0</span></strong>
+                <button type="button" class="no-print" onclick="window.print()" style="background: #27ae60; color: white; border: none; padding: 10px 16px; border-radius: 4px; cursor: pointer; font-weight: bold;">Cetak Laporan PDF</button>
             </div>
-            <div class="ttd-container">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Tanggal</th>
+                        <th>Nama Pelanggan</th>
+                        <th>Produk Terjual</th>
+                        <th>Jumlah</th>
+                        <th>Metode Pembayaran</th>
+                        <th>Status Pembayaran</th>
+                        <th>Total Harga</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tabel-laporan"></tbody>
+            </table>
+
+            <!-- TANDA TANGAN PENGESAHAN (Hanya Muncul Saat Dicetak PDF) -->
+            <div class="print-only ttd-area">
                 <div class="ttd-box">
-                    <p>Menyetujui,<br>Atasan / Direktur Operasional</p>
+                    <p>Menyetujui,<br>Pemilik Toko </p>
                     <div class="ttd-space"></div>
-                    <p><b><u>Indra Yunar Maa</u></b><br>NIP. SGK-001 </p>
+                    <p><strong><u>Indra Yunar Maa</u></strong><br>ID. IND-001</p>
                 </div>
                 <div class="ttd-box">
-                    <p>Kupang, <span id="scTanggalCetak">27 November 2026</span><br>Manajer HRD & Umum</p>
+                    <p>Kupang, 3 Desember 2026<br>Admin Keuangan & Penjualan</p>
                     <div class="ttd-space"></div>
-                    <p><b><u>Maria Goreti Bria</u></b><br>NIP. SGK-002</p>
+                    <p><strong><u>Vesthy Manno Raga</u></strong><br>ID. IND-002</p>
                 </div>
             </div>
-        </div>
+        </section>
 
-    </div>
-    <script src="js/config.js"></script>
-    <script>
-        const role = (localStorage.getItem('userRole') || '').toLowerCase();
-        const username = localStorage.getItem('username');
-        if (!role) window.location.href = 'index.html';
+    </main>
+        <script>
+        const URL_DB = 'https://dcttlnthkrmgpfnzqnmq.supabase.co/rest/v1/';
+        const API_KEY = 'sb_publishable_sLBTJOico3Oxf-H63ig63Q_UR-TPahz';
+        const HEADERS = {
+            'apikey': API_KEY,
+            'Authorization': 'Bearer ' + API_KEY,
+            'Content-Type': 'application/json',
+            'Prefer': 'return=representation'
+        };
 
-        document.getElementById('lblUser').innerText = username;
-        document.getElementById('lblRole').innerText = role.toUpperCase();
-        if (role !== 'hrd') document.getElementById('btnTambahPegawai').style.display = 'none';
+        function bukaTab(id, tombol) {
+            document.querySelectorAll('.tab-content').forEach(el => el.style.display = 'none');
+            document.getElementById(id).style.display = 'block';
 
-        if (role !== 'pegawai') {
-            const formCuti = document.querySelector('.cuti-form');
-            const gridCuti = document.querySelector('.cuti-grid');
-            if (formCuti) formCuti.style.display = 'none';
-            if (gridCuti) gridCuti.style.gridTemplateColumns = '1fr';
+            document.querySelectorAll('.navbar button').forEach(btn => btn.classList.remove('active'));
+            if (tombol) tombol.classList.add('active');
         }
 
-        let allPegawai = [];
-        let isEditMode = false;
+        function logout() { window.location.href = 'index.html'; }
 
-        function cetakLaporanResmi() {
-            switchTab('pegawai');
-            document.getElementById('areaCetakSuratCuti').classList.add('sembunyi-cetak');
-            document.getElementById('tabPegawai').classList.remove('sembunyi-cetak');
-            const opsiTanggal = { day: 'numeric', month: 'long', year: 'numeric' };
-            document.getElementById('tglCetak').innerText = new Date().toLocaleDateString('id-ID', opsiTanggal);
-            setTimeout(() => window.print(), 200);
+        async function muatProduk() {
+            const res = await fetch(`${URL_DB}/produk?select=*&order=id.desc`, { headers: HEADERS });
+            const data = await res.json();
+            const tbody = document.getElementById('tabel-produk');
+            const sel = document.getElementById('trx-produk');
+            tbody.innerHTML = '';
+            sel.innerHTML = '<option value="">-- Pilih Produk --</option>';
+
+            data.forEach(p => {
+                tbody.innerHTML += `<tr>
+                    <td>${p.nama_produk}</td><td>${p.kategori || '-'}</td>
+                    <td>Rp ${Number(p.harga).toLocaleString('id-ID')}</td><td>${p.stok}</td>
+                    <td>
+                        <button class="btn-edit" onclick="editProduk(${p.id},'${p.nama_produk}','${p.kategori}',${p.harga},${p.stok})">Edit</button>
+                        <button class="btn-hapus" onclick="hapusData('produk',${p.id})">Hapus</button>
+                    </td></tr>`;
+                if (p.stok > 0) sel.innerHTML += `<option value="${p.id}" data-harga="${p.harga}" data-nama="${p.nama_produk}" data-stok="${p.stok}">${p.nama_produk} (Stok: ${p.stok})</option>`;
+            });
+            document.getElementById('total-produk-dash').innerText = data.length;
         }
 
-        async function cetakSuratCutiTerakhir() {
-            const { data } = await db.from('pengajuan_cuti').select('*').order('id_cuti', { ascending: false });
-            const disetujui = (data || []).find(c =>
-                (c.status_atasan || '').toLowerCase() === 'disetujui' &&
-                (c.status_hrd || '').toLowerCase() === 'disetujui'
-            );
-            if (!disetujui) {
-                return alert('Belum ada pengajuan cuti yang berstatus Disetujui oleh Atasan dan HRD.');
-            }
-            cetakSuratCuti(disetujui.id_cuti);
-        } 
-
-        async function cetakSuratCuti(id) {
-            const { data } = await db.from('pengajuan_cuti').select('*');
-            const cuti = (data || []).find(item => item.id_cuti === id);
-            if (!cuti) return;
-            const peg = allPegawai.find(p => p.nip === cuti.nip) || { nama_lengkap: '-', jabatan: '-', divisi: '-' };
-
-            document.getElementById('scNip').innerText = cuti.nip;
-            document.getElementById('scNama').innerText = peg.nama_lengkap;
-            document.getElementById('scJabatan').innerText = `${peg.jabatan} (${peg.divisi})`;
-            document.getElementById('scJenis').innerText = cuti.jenis_cuti;
-            document.getElementById('scPeriode').innerText = `${cuti.tanggal_mulai} s/d ${cuti.tanggal_selesai}`;
-            document.getElementById('scHari').innerText = cuti.lama_hari;
-            document.getElementById('scAlasan').innerText = cuti.alasan;
-            document.getElementById('scTanggalCetak').innerText = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
-
-            document.getElementById('tabPegawai').classList.add('sembunyi-cetak');
-            document.getElementById('tabCuti').classList.add('sembunyi-cetak');
-            document.getElementById('areaCetakSuratCuti').classList.remove('sembunyi-cetak');
-            document.getElementById('areaCetakSuratCuti').style.display = 'block';
-
-            setTimeout(() => {
-                window.print();
-                document.getElementById('areaCetakSuratCuti').style.display = 'none';
-                document.getElementById('tabPegawai').classList.remove('sembunyi-cetak');
-                document.getElementById('tabCuti').classList.remove('sembunyi-cetak');
-            }, 250);
+        async function simpanProduk(e) {
+            e.preventDefault();
+            const id = document.getElementById('produk-id').value;
+            const body = JSON.stringify({
+                nama_produk: document.getElementById('produk-nama').value,
+                kategori: document.getElementById('produk-kategori').value,
+                harga: Number(document.getElementById('produk-harga').value),
+                stok: Number(document.getElementById('produk-stok').value)
+            });
+            const url = id ? `${URL_DB}/produk?id=eq.${id}` : `${URL_DB}/produk`;
+            await fetch(url, { method: id ? 'PATCH' : 'POST', headers: HEADERS, body });
+            document.getElementById('form-produk').reset();
+            document.getElementById('produk-id').value = '';
+            muatProduk();
+            alert('Produk berhasil disimpan!');
         }
 
-        function switchTab(tab) {
-            document.getElementById('tabPegawai').style.display = tab === 'pegawai' ? 'block' : 'none';
-            document.getElementById('tabCuti').style.display = tab === 'cuti' ? 'block' : 'none';
-            document.getElementById('btnTabPegawai').classList.toggle('active', tab === 'pegawai');
-            document.getElementById('btnTabCuti').classList.toggle('active', tab === 'cuti');
+        function editProduk(id, nama, kat, harga, stok) {
+            document.getElementById('produk-id').value = id;
+            document.getElementById('produk-nama').value = nama;
+            document.getElementById('produk-kategori').value = kat;
+            document.getElementById('produk-harga').value = harga;
+            document.getElementById('produk-stok').value = stok;
         }
 
-        async function loadPegawai() {
-            const { data } = await db.from('pegawai').select('*').order('nip', { ascending: true });
-            allPegawai = data || [];
-            document.getElementById('statPegawai').innerText = allPegawai.length;
-            renderTabelPegawai(allPegawai);
-            const selectNip = document.getElementById('cutiNip');
-            selectNip.innerHTML = allPegawai.map(p => `<option value="${p.nip}">${p.nip} - ${p.nama_lengkap} (Sisa: ${p.sisa_cuti} hr)</option>`).join('');
+        function cariProduk() {
+            const kataKunci = document.getElementById('cari-produk').value.toLowerCase();
+            const barisTabel = document.querySelectorAll('#tabel-produk tr');
+
+            barisTabel.forEach(baris => {
+                const teksBaris = baris.innerText.toLowerCase();
+                baris.style.display = teksBaris.includes(kataKunci) ? '' : 'none';
+            });
         }
 
-        function renderTabelPegawai(list) {
-            const tbody = document.getElementById('tbodyPegawai');
-            tbody.innerHTML = list.map((p, idx) => {
-                const aksi = role === 'hrd'
-                    ? `<button class="btn btn-warning" style="padding:4px 8px;" onclick="editPegawai('${p.nip}')">Edit</button>
-                       <button class="btn btn-danger" style="padding:4px 8px;" onclick="hapusPegawai('${p.nip}')">Hapus</button>`
-                    : '-';
-                return `<tr>
-                    <td>${idx + 1}</td>
-                    <td><b>${p.nip}</b></td>
-                    <td>${p.nama_lengkap}</td>
-                    <td>${p.jabatan}</td>
-                    <td><span class="badge">${p.divisi}</span></td>
-                    <td>${p.email}<br><small style="color:#666;">${p.no_hp}</small></td>
-                    <td><b>${p.sisa_cuti} Hari</b></td>
-                    <td class="no-print">${aksi}</td>
+        function cariPelanggan() {
+            const kataKunci = document.getElementById('cari-pelanggan').value.toLowerCase();
+            const barisTabel = document.querySelectorAll('#tabel-pelanggan tr');
+
+            barisTabel.forEach(baris => {
+                const teksBaris = baris.innerText.toLowerCase();
+                baris.style.display = teksBaris.includes(kataKunci) ? '' : 'none';
+            });
+        }
+
+        async function muatPelanggan() {
+            const res = await fetch(`${URL_DB}/pelanggan?select=*&order=id.desc`, { headers: HEADERS });
+            const data = await res.json();
+            const tbody = document.getElementById('tabel-pelanggan');
+            const sel = document.getElementById('trx-pelanggan');
+            tbody.innerHTML = '';
+            sel.innerHTML = '<option value="">-- Pilih Pelanggan --</option>';
+
+            data.forEach(p => {
+                tbody.innerHTML += `<tr>
+                    <td>${p.nama_pelanggan}</td><td>${p.no_hp || '-'}</td><td>${p.alamat || '-'}</td>
+                    <td><button class="btn-hapus" onclick="hapusData('pelanggan',${p.id})">Hapus</button></td></tr>`;
+                sel.innerHTML += `<option value="${p.nama_pelanggan}">${p.nama_pelanggan}</option>`;
+            });
+            document.getElementById('total-pelanggan-dash').innerText = data.length;
+        }
+
+        async function simpanPelanggan(e) {
+            e.preventDefault();
+            const body = JSON.stringify({
+                nama_pelanggan: document.getElementById('pelanggan-nama').value,
+                no_hp: document.getElementById('pelanggan-hp').value,
+                alamat: document.getElementById('pelanggan-alamat').value
+            });
+            await fetch(`${URL_DB}/pelanggan`, { method: 'POST', headers: HEADERS, body });
+            document.getElementById('form-pelanggan').reset();
+            muatPelanggan();
+            alert('Pelanggan berhasil disimpan!');
+        }
+
+        async function hapusData(tabel, id) {
+            if (!confirm('Yakin hapus data ini?')) return;
+            await fetch(`${URL_DB}/${tabel}?id=eq.${id}`, { method: 'DELETE', headers: HEADERS });
+            tabel === 'produk' ? muatProduk() : muatPelanggan();
+        }
+
+        function hitungTotal() {
+            const opt = document.getElementById('trx-produk').selectedOptions[0];
+            const harga = opt ? Number(opt.dataset.harga) : 0;
+            const jml = Number(document.getElementById('trx-jumlah').value) || 0;
+            document.getElementById('trx-total').value = harga * jml;
+        }
+
+        async function simpanTransaksi(e) {
+            e.preventDefault();
+            const opt = document.getElementById('trx-produk').selectedOptions[0];
+            const jml = Number(document.getElementById('trx-jumlah').value);
+            const stok = Number(opt.dataset.stok);
+            if (jml > stok) return alert('Stok kurang! Sisa: ' + stok);
+
+            await fetch(`${URL_DB}/transaksi`, {
+                method: 'POST', headers: HEADERS,
+                body: JSON.stringify({
+                    tanggal: document.getElementById('trx-tanggal').value,
+                    nama_pelanggan: document.getElementById('trx-pelanggan').value,
+                    nama_produk: opt.dataset.nama,
+                    jumlah: jml,
+                    total_harga: Number(document.getElementById('trx-total').value)
+                })
+            });
+            await fetch(`${URL_DB}/produk?id=eq.${opt.value}`, {
+                method: 'PATCH', headers: HEADERS,
+                body: JSON.stringify({ stok: stok - jml })
+            });
+            document.getElementById('form-transaksi').reset();
+            setTanggalHariIni();
+            alert('Transaksi berhasil!');
+            muatProduk();
+            muatLaporan();
+        }
+
+        async function konfirmasiLunas(id) {
+            if (!confirm('Konfirmasi bahwa pembayaran transaksi ini sudah diterima (Lunas)?')) return;
+            await fetch(`${URL_DB}/transaksi?id=eq.${id}`, {
+                method: 'PATCH', headers: HEADERS,
+                body: JSON.stringify({ status_pembayaran: 'Lunas' })
+            });
+            muatLaporan();
+        }
+
+        async function muatLaporan() {
+            const res = await fetch(`${URL_DB}/transaksi?select=*&order=id.desc`, { headers: HEADERS });
+            const data = await res.json();
+            const tbody = document.getElementById('tabel-laporan');
+            const tbodyMini = document.getElementById('tabel-trx-terbaru');
+            tbody.innerHTML = '';
+            if (tbodyMini) tbodyMini.innerHTML = '';
+            let omzet = 0;
+
+            data.forEach((t, index) => {
+                omzet += Number(t.total_harga);
+                const metode = t.metode_pembayaran || 'Tunai / Kasir';
+                const status = t.status_pembayaran || 'Lunas';
+                const isLunas = status === 'Lunas';
+                const badgeStatus = isLunas 
+                    ? `<span style="color:#27ae60; font-weight:bold;">Lunas</span>` 
+                    : `<span style="color:#e67e22; font-weight:bold;">${status}</span>`;
+
+                tbody.innerHTML += `<tr>
+                    <td style="text-align: center;">${index + 1}</td>
+                    <td>${t.tanggal}</td>
+                    <td>${t.nama_pelanggan}</td>
+                    <td>${t.nama_produk}</td>
+                    <td style="text-align: center;">${t.jumlah}</td>
+                    <td>${metode}</td>
+                    <td>${badgeStatus}</td>
+                    <td>Rp ${Number(t.total_harga).toLocaleString('id-ID')}</td>
                 </tr>`;
-            }).join('');
-        }
 
-        function filterPegawai() {
-            const q = document.getElementById('searchPegawai').value.toLowerCase();
-            const filtered = allPegawai.filter(p =>
-                p.nip.toLowerCase().includes(q) || p.nama_lengkap.toLowerCase().includes(q) || p.divisi.toLowerCase().includes(q)
-            );
-            renderTabelPegawai(filtered);
-        }
-
-        function bukaFormPegawai() {
-            isEditMode = false;
-            document.getElementById('formTitle').innerText = 'Tambah Data Pegawai Baru';
-            document.getElementById('inNip').value = '';
-            document.getElementById('inNip').disabled = false;
-            document.getElementById('inNama').value = '';
-            document.getElementById('inJabatan').value = '';
-            document.getElementById('inEmail').value = '';
-            document.getElementById('inHp').value = '';
-            document.getElementById('inCuti').value = 12;
-            document.getElementById('formPegawaiBox').style.display = 'block';
-        }
-
-        function editPegawai(nip) {
-            const p = allPegawai.find(item => item.nip === nip);
-            if (!p) return;
-            isEditMode = true;
-            document.getElementById('formTitle').innerText = 'Edit Data Pegawai: ' + nip;
-            document.getElementById('inNip').value = p.nip;
-            document.getElementById('inNip').disabled = true;
-            document.getElementById('inNama').value = p.nama_lengkap;
-            document.getElementById('inJabatan').value = p.jabatan;
-            document.getElementById('inDivisi').value = p.divisi;
-            document.getElementById('inEmail').value = p.email;
-            document.getElementById('inHp').value = p.no_hp;
-            document.getElementById('inCuti').value = p.sisa_cuti;
-            document.getElementById('formPegawaiBox').style.display = 'block';
-        }
-
-        function tutupFormPegawai() { document.getElementById('formPegawaiBox').style.display = 'none'; }
-
-        async function simpanPegawai() {
-            const payload = {
-                nip: document.getElementById('inNip').value.trim(),
-                nama_lengkap: document.getElementById('inNama').value.trim(),
-                jabatan: document.getElementById('inJabatan').value.trim(),
-                divisi: document.getElementById('inDivisi').value,
-                email: document.getElementById('inEmail').value.trim(),
-                no_hp: document.getElementById('inHp').value.trim(),
-                sisa_cuti: parseInt(document.getElementById('inCuti').value) || 12
-            };
-            if (!payload.nip || !payload.nama_lengkap) return alert('NIP dan Nama wajib diisi!');
-            if (isEditMode) { await db.from('pegawai').update(payload).eq('nip', payload.nip); }
-            else { await db.from('pegawai').insert([payload]); }
-            tutupFormPegawai();
-            loadPegawai();
-        }
-
-        async function hapusPegawai(nip) {
-            if (!confirm('Hapus data pegawai ' + nip + '?')) return;
-            await db.from('pegawai').delete().eq('nip', nip);
-            loadPegawai();
-        }
-
-        async function loadCuti() {
-            const { data } = await db.from('pengajuan_cuti').select('*').order('id_cuti', { ascending: false });
-            const list = data || [];
-            document.getElementById('statCuti').innerText = list.length;
-            document.getElementById('tbodyCuti').innerHTML = list.map(c => {
-                let aksi = '-';
-                const stAtasan = (c.status_atasan || 'Menunggu').toLowerCase();
-                const stHrd = (c.status_hrd || 'Menunggu').toLowerCase();
-                if (role === 'atasan' && stAtasan === 'menunggu') {
-                    aksi = `<button class="btn btn-success" style="padding:3px 6px;" onclick="prosesCuti(${c.id_cuti},'atasan','Disetujui','${c.nip}',${c.lama_hari})">Setujui</button>
-                            <button class="btn btn-danger" style="padding:3px 6px;" onclick="prosesCuti(${c.id_cuti},'atasan','Ditolak','${c.nip}',${c.lama_hari})">Tolak</button>`;
-                } else if (role === 'hrd' && stAtasan === 'disetujui' && stHrd === 'menunggu') {
-                    aksi = `<button class="btn btn-success" style="padding:3px 6px;" onclick="prosesCuti(${c.id_cuti},'hrd','Disetujui','${c.nip}',${c.lama_hari})">Verifikasi</button>
-                            <button class="btn btn-danger" style="padding:3px 6px;" onclick="prosesCuti(${c.id_cuti},'hrd','Ditolak','${c.nip}',${c.lama_hari})">Tolak</button>`;
-                } else if (stAtasan === 'disetujui' && stHrd === 'disetujui') {
-                    aksi = `<button class="btn btn-primary" style="padding:3px 8px;" onclick="cetakSuratCuti(${c.id_cuti})">Cetak Surat</button>`;
+                if (tbodyMini && index < 6) {
+                    const tombolAksi = isLunas 
+                        ? badgeStatus 
+                        : `${badgeStatus}<br><button onclick="konfirmasiLunas(${t.id})" style="margin-top:4px; background:#27ae60; color:white; border:none; padding:3px 7px; border-radius:3px; cursor:pointer; font-size:11px;">Set Lunas</button>`;
+                    tbodyMini.innerHTML += `<tr>
+                        <td>${t.tanggal}</td>
+                        <td>${t.nama_pelanggan}</td>
+                        <td>${t.nama_produk}</td>
+                        <td>${t.jumlah}</td>
+                        <td>Rp ${Number(t.total_harga).toLocaleString('id-ID')}</td>
+                        <td>${metode}</td>
+                        <td>${tombolAksi}</td>
+                    </tr>`;
                 }
-                return `<tr>
-                    <td><b>${c.nip}</b></td>
-                    <td>${c.jenis_cuti}<br><small>${c.tanggal_mulai} s/d ${c.tanggal_selesai}</small></td>
-                    <td>${c.lama_hari} hr</td>
-                    <td>${c.alasan}</td>
-                    <td><span class="badge">${c.status_atasan}</span></td>
-                    <td><span class="badge">${c.status_hrd}</span></td>
-                    <td>${aksi}</td>
-                </tr>`;
-            }).join('');
+            });
+            document.getElementById('total-omzet').innerText = 'Rp ' + omzet.toLocaleString('id-ID');
+            document.getElementById('total-omzet-dash').innerText = 'Rp ' + omzet.toLocaleString('id-ID');
+            document.getElementById('total-trx-dash').innerText = data.length;
         }
 
-        async function ajukanCuti() {
-            const payload = {
-                nip: document.getElementById('cutiNip').value,
-                jenis_cuti: document.getElementById('cutiJenis').value,
-                tanggal_mulai: document.getElementById('cutiMulai').value,
-                tanggal_selesai: document.getElementById('cutiSelesai').value,
-                lama_hari: parseInt(document.getElementById('cutiLama').value) || 1,
-                alasan: document.getElementById('cutiAlasan').value.trim()
-            };
-            if (!payload.tanggal_mulai || !payload.tanggal_selesai || !payload.alasan) return alert('Lengkapi tanggal dan alasan cuti!');
-            await db.from('pengajuan_cuti').insert([payload]);
-            alert('Pengajuan cuti berhasil dikirim!');
-            document.getElementById('cutiAlasan').value = '';
-            loadCuti();
+        function logout() {
+            localStorage.removeItem('peranUser');
+            window.location.href = 'index.html';
         }
 
-        async function prosesCuti(id, level, status, nip, hari) {
-            const updateField = level === 'atasan' ? { status_atasan: status } : { status_hrd: status };
-            await db.from('pengajuan_cuti').update(updateField).eq('id_cuti', id);
-            if (level === 'hrd' && status === 'Disetujui') {
-                const peg = allPegawai.find(p => p.nip === nip);
-                if (peg) {
-                    const sisaBaru = Math.max(0, peg.sisa_cuti - hari);
-                    await db.from('pegawai').update({ sisa_cuti: sisaBaru }).eq('nip', nip);
-                }
+        // TAMBAHKAN FUNGSI INI DI SINI:
+        function setTanggalHariIni() {
+            const elTgl = document.getElementById('trx-tanggal');
+            if (elTgl) elTgl.valueAsDate = new Date();
+        }
+
+        window.onload = () => {
+            setTanggalHariIni();
+            const urlParams = new URLSearchParams(window.location.search);
+            const role = urlParams.get('role');
+            const infoUser = document.getElementById('info-user');
+
+            if (role === 'pemilik') {
+                if (infoUser) infoUser.innerHTML = 'User: <strong>Pemilik</strong> (Pemilik)';
+                document.querySelector("button[onclick*='tab-produk']").style.display = 'none';
+                document.querySelector("button[onclick*='tab-pelanggan']").style.display = 'none';
+                document.querySelector("button[onclick*='tab-transaksi']").style.display = 'none';
+            } else {
+                if (infoUser) infoUser.innerHTML = 'User: <strong>Admin</strong> (Admin)';
             }
-            loadPegawai();
-            loadCuti();
-        }
 
-        function logout() { localStorage.clear(); window.location.href = 'index.html'; }
-        loadPegawai();
-        loadCuti();
+            muatProduk();
+            muatPelanggan();
+            muatLaporan();
+        };
     </script>
+
 </body>
 </html>
